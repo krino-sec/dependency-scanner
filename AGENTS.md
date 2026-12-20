@@ -7,6 +7,7 @@ pipelines, on repositories it can't trust. A flaw here is a flaw in theirs.
 
 - Pin every action, image and tool by commit SHA, digest or checksum, to a release at least two weeks
   old.
+- No npm package runs in a job that can write to the repository or the registry.
 - No Krino credentials and no network calls. Package names never leave the customer's CI.
 - No input may drop findings. Anything left out gets a warning in the log.
 - A lockfile that can't be read in full fails the scan, and no SBOM is written. A package left out

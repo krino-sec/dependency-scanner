@@ -1,0 +1,156 @@
+name: Release
+
+# Nothing is given a version until it has been built, tested and attested. The image is pushed under
+# its commit first, then released, then tagged with its version.
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/krino-sec/dependency-scanner
+
+jobs:
+  version:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts
+      - run: npm audit signatures
+      - id: next
+        run: node scripts/next-release.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: notes
+          path: notes.md
+
+  build:
+    needs: version
+    if: needs.version.outputs.version != ''
+    strategy:
+      matrix:
+        include:
+          - {arch: amd64, runner: ubuntu-24.04}
+          - {arch: arm64, runner: ubuntu-24.04-arm}
+    runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      amd64: ${{ steps.push.outputs.amd64 }}
+      arm64: ${{ steps.push.outputs.arm64 }}
+    env:
+      ARCH: ${{ matrix.arch }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: docker build --target test --tag scanner-test .
+      - run: docker run --rm --network none scanner-test
+      - run: >-
+          docker build --build-arg "VERSION=$VERSION" --build-arg "REVISION=$GITHUB_SHA"
+          --tag "$IMAGE:sha-$GITHUB_SHA-$ARCH" .
+      - name: Run the image with no network
+        run: >-
+          docker run --rm --network none --volume "$PWD/tests/lockfiles/npm-v3:/repository"
+          --workdir /repository "$IMAGE:sha-$GITHUB_SHA-$ARCH"
+          krino-dependency-scanner --output /tmp/sboms
+      - run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+        env:
+          TOKEN: ${{ github.token }}
+      - id: push
+        run: |
+          docker push "$IMAGE:sha-$GITHUB_SHA-$ARCH"
+          digest=$(docker buildx imagetools inspect "$IMAGE:sha-$GITHUB_SHA-$ARCH" \
+            --format '{{.Manifest.Digest}}')
+          echo "$ARCH=$digest" >> "$GITHUB_OUTPUT"
+
+  attest:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      attestations: write
+      id-token: write
+      packages: write
+    outputs:
+      digest: ${{ steps.index.outputs.digest }}
+    steps:
+      - run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+        env:
+          TOKEN: ${{ github.token }}
+      - id: index
+        run: |
+          docker buildx imagetools create --tag "$IMAGE:sha-$GITHUB_SHA" \
+            "$IMAGE@$AMD64" "$IMAGE@$ARM64"
+          digest=$(docker buildx imagetools inspect "$IMAGE:sha-$GITHUB_SHA" \
+            --format '{{.Manifest.Digest}}')
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+        env:
+          AMD64: ${{ needs.build.outputs.amd64 }}
+          ARM64: ${{ needs.build.outputs.arm64 }}
+      # Signed provenance, which says this workflow built the image from this commit.
+      - uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.index.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: false
+
+  release:
+    needs: [version, attest]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      DIGEST: ${{ needs.attest.outputs.digest }}
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: notes
+      - run: |
+          {
+            echo "### Image"
+            echo
+            echo "    $IMAGE:$VERSION@$DIGEST"
+          } >> notes.md
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" \
+            --notes-file notes.md
+
+  tag:
+    needs: [version, attest, release]
+    runs-on: ubuntu-24.04
+    permissions:
+      packages: write
+    env:
+      DIGEST: ${{ needs.attest.outputs.digest }}
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+        env:
+          TOKEN: ${{ github.token }}
+      - run: |
+          docker buildx imagetools create --tag "$IMAGE:$VERSION" "$IMAGE@$DIGEST"
+          tagged=$(docker buildx imagetools inspect "$IMAGE:$VERSION" \
+            --format '{{.Manifest.Digest}}')
+          test "$tagged" = "$DIGEST"
