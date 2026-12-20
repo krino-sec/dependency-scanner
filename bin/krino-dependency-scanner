@@ -1,5 +1,6 @@
-#!/usr/local/bin/python3 -I
-# -I keeps Python from importing modules in the working directory, which is the scanned repository.
+#!/opt/krino/bin/python -I
+# -I keeps Python from importing modules from the working directory or PYTHONPATH. Either can be the
+# scanned repository.
 import sys
 
 from krino_dependency_scanner.cli import main
