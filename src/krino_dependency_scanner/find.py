@@ -67,6 +67,11 @@ MANIFESTS = {
 """Files that declare dependencies, and the lockfiles that would list them in full."""
 
 
+ONE_MODULE = frozenset({"pom.xml", "build.gradle", "build.gradle.kts"})
+"""Manifests whose lockfiles cover their own module alone, so one in a directory above doesn't
+count. The others' workspaces share a lockfile at the top."""
+
+
 @dataclass
 class Found:
     scalibr: dict[str, str] = field(default_factory=dict)
@@ -74,7 +79,7 @@ class Found:
     graphs: dict[str, Callable[[str], set[Package]]] = field(default_factory=dict)
     """The reader for each file read here, by path."""
     unlocked: list[str] = field(default_factory=list)
-    """Manifests with no lockfile beside them or in a directory above."""
+    """Manifests that no lockfile covers."""
     links: list[str] = field(default_factory=list)
     """Lockfiles that are symbolic links, which are never followed."""
 
@@ -116,8 +121,9 @@ def find(root: Path) -> Found:
                 found.graphs[path] = reader
     for directory, files in names.items():
         here = Path(directory)
-        above = [names.get(p.as_posix(), set()) for p in (here, *here.parents)]
+        above = [names.get(p.as_posix(), set()) for p in here.parents]
         for name in sorted(files & MANIFESTS.keys()):
-            if not any(lockfile in level for lockfile in MANIFESTS[name] for level in above):
+            levels = [files] if name in ONE_MODULE else [files, *above]
+            if not any(lockfile in level for lockfile in MANIFESTS[name] for level in levels):
                 found.unlocked.append((here / name).as_posix())
     return found

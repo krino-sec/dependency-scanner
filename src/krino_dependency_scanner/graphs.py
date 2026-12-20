@@ -113,11 +113,16 @@ def _gradle_node(node: str) -> Package | None:
 
 
 def gradle(text: str) -> set[Package]:
-    """`gradle dependencies`."""
+    """`gradle dependencies`. The last entry at each level of a tree is drawn with a backslash, so a
+    tree that ends with another level still open was cut short."""
     packages: set[Package] = set()
     recognised = False
-    for line in text.splitlines():
+    previous = ""
+    for line in [*text.splitlines(), ""]:
         branch = _BRANCH.match(line)
+        if not branch and _BRANCH.match(previous) and not previous.lstrip(" ").startswith("\\"):
+            raise ValueError("a dependency tree is cut short")
+        previous = line
         if branch:
             recognised = True
             package = _gradle_node(branch["node"].rstrip())

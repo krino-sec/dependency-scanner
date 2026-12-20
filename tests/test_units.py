@@ -46,6 +46,8 @@ No dependencies
         "BUILD FAILED",
         "",
         "noise +--- example.kw:a:1.0",
+        "+--- example.kw:a:1.0\n",
+        "+--- example.kw:a:1.0\n|    \\--- example.kw:b:1.0\n\nother\nNo dependencies",
     ],
 )
 def test_gradle_refuses_what_it_cannot_account_for(text: str) -> None:
@@ -141,6 +143,19 @@ def test_find_reports_manifests_with_no_lockfile(tmp_path: Path) -> None:
         (tmp_path / path).parent.mkdir(exist_ok=True)
         (tmp_path / path).touch()
     assert find(tmp_path).unlocked == ["java/pom.xml"]
+
+
+@pytest.mark.parametrize(
+    ("manifest", "lockfile"),
+    [("build.gradle", "gradle.graph.txt"), ("pom.xml", "maven.graph.json")],
+)
+def test_find_reports_each_java_module_with_no_lockfile(
+    manifest: str, lockfile: str, tmp_path: Path
+) -> None:
+    for path in (manifest, lockfile, f"lib/{manifest}", f"web/{manifest}", f"web/{lockfile}"):
+        (tmp_path / path).parent.mkdir(exist_ok=True)
+        (tmp_path / path).touch()
+    assert find(tmp_path).unlocked == [f"lib/{manifest}"]
 
 
 def test_a_path_cannot_write_a_workflow_command(

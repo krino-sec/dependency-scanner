@@ -25,9 +25,14 @@ docker run --rm --network none --volume "$PWD:/repository" --workdir /repository
 Maven has no lockfile, and Gradle's is optional. Generate one of these in an earlier job.
 
 ```sh
-mvn dependency:tree -DoutputType=json -DoutputFile=maven.graph.json
-./gradlew dependencies > gradle.graph.txt
+mvn org.apache.maven.plugins:maven-dependency-plugin:3.7.0:tree \
+  -DoutputType=json -DoutputFile=maven.graph.json
+./gradlew -q dependencies > gradle.graph.txt
 ```
+
+Maven writes a file for every module. Gradle's command covers one project, so run it for each
+subproject too, such as `./gradlew -q :lib:dependencies > lib/gradle.graph.txt`. A module with no
+file gets a warning.
 
 ## What to expect
 
