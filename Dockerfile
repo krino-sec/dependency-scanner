@@ -4,7 +4,7 @@ FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local GOFLAGS=-trimpath
 RUN go install -ldflags="-s -w" github.com/google/osv-scalibr/binary/scalibr@v0.5.4
 
-FROM python:3.14.10-slim-trixie@sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604
+FROM python:3.15.2-slim-trixie@sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e
 COPY --from=scalibr /go/bin/scalibr /usr/local/bin/scalibr
 COPY src/krino_dependency_scanner /usr/local/lib/python3.14/site-packages/krino_dependency_scanner
 COPY --chmod=755 bin/krino-dependency-scanner /usr/local/bin/krino-dependency-scanner
