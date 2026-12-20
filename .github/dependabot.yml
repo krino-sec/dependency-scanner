@@ -16,3 +16,14 @@ updates:
     schedule: {interval: weekly}
     cooldown: {default-days: 14}
     commit-message: {prefix: fix}
+  # The release tooling.
+  - package-ecosystem: npm
+    directory: /
+    ignore:
+      # 10 and later need a newer changelog writer than semantic-release 26 loads, and every release
+      # fails.
+      - dependency-name: conventional-changelog-conventionalcommits
+        update-types: [version-update:semver-major]
+    schedule: {interval: weekly}
+    cooldown: {default-days: 14}
+    commit-message: {prefix: chore}
