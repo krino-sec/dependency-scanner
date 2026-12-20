@@ -81,6 +81,40 @@
       "pkg:maven/example.kw/trans-b@2.0.0"
     ]
   },
+  "gradle-graph-8": {
+    "file": "gradle.graph.txt",
+    "purls": [
+      "pkg:maven/example.kw/bom@1.0",
+      "pkg:maven/example.kw/lib-a@1.0",
+      "pkg:maven/example.kw/lib-b@1.1",
+      "pkg:maven/example.kw/lib-c@2.0",
+      "pkg:maven/example.kw/native-g@4.0",
+      "pkg:maven/example.kw/new-e@3.0",
+      "pkg:maven/example.kw/opt-h@5.0",
+      "pkg:maven/example.kw/proc-j@7.0",
+      "pkg:maven/example.kw/range-l@1.0",
+      "pkg:maven/example.kw/run-i@6.0",
+      "pkg:maven/example.kw/snap-k@1.0-SNAPSHOT",
+      "pkg:maven/example.kw/test-d@3.0"
+    ]
+  },
+  "gradle-graph-9": {
+    "file": "gradle.graph.txt",
+    "purls": [
+      "pkg:maven/example.kw/bom@1.0",
+      "pkg:maven/example.kw/lib-a@1.0",
+      "pkg:maven/example.kw/lib-b@1.1",
+      "pkg:maven/example.kw/lib-c@2.0",
+      "pkg:maven/example.kw/native-g@4.0",
+      "pkg:maven/example.kw/new-e@3.0",
+      "pkg:maven/example.kw/opt-h@5.0",
+      "pkg:maven/example.kw/proc-j@7.0",
+      "pkg:maven/example.kw/range-l@1.0",
+      "pkg:maven/example.kw/run-i@6.0",
+      "pkg:maven/example.kw/snap-k@1.0-SNAPSHOT",
+      "pkg:maven/example.kw/test-d@3.0"
+    ]
+  },
   "gradle-lockfile": {
     "file": "gradle.lockfile",
     "purls": [
@@ -103,6 +137,32 @@
       "pkg:maven/example.kw/dev-c@3.1.0",
       "pkg:maven/example.kw/prod-a@1.2.3",
       "pkg:maven/example.kw/trans-b@2.0.0"
+    ]
+  },
+  "maven-graph-module": {
+    "file": "maven.graph.json",
+    "purls": [
+      "pkg:maven/example.kw/lib-a@1.0",
+      "pkg:maven/example.kw/lib-b@1.1",
+      "pkg:maven/example.kw/lib-c@2.0",
+      "pkg:maven/example.kw/native-g@4.0",
+      "pkg:maven/example.kw/opt-h@5.0",
+      "pkg:maven/example.kw/range-l@1.5",
+      "pkg:maven/example.kw/run-i@6.0",
+      "pkg:maven/example.kw/test-d@3.0"
+    ]
+  },
+  "maven-graph-sibling": {
+    "file": "maven.graph.json",
+    "purls": [
+      "pkg:maven/example.kw.app/core@0.1.0",
+      "pkg:maven/example.kw/lib-a@1.0",
+      "pkg:maven/example.kw/lib-b@1.1",
+      "pkg:maven/example.kw/lib-c@2.0",
+      "pkg:maven/example.kw/native-g@4.0",
+      "pkg:maven/example.kw/old-e@1.0",
+      "pkg:maven/example.kw/range-l@1.5",
+      "pkg:maven/example.kw/run-i@6.0"
     ]
   },
   "npm-shrinkwrap": {

@@ -1,0 +1,85 @@
+{
+  "groupId": "example.kw.app",
+  "artifactId": "core",
+  "version": "0.1.0",
+  "type": "jar",
+  "scope": "",
+  "classifier": "",
+  "optional": "false",
+  "children": [
+    {
+      "groupId": "example.kw",
+      "artifactId": "lib-c",
+      "version": "2.0",
+      "type": "jar",
+      "scope": "compile",
+      "classifier": "",
+      "optional": "false",
+      "children": [
+        {
+          "groupId": "example.kw",
+          "artifactId": "lib-b",
+          "version": "1.1",
+          "type": "jar",
+          "scope": "compile",
+          "classifier": "",
+          "optional": "false"
+        },
+        {
+          "groupId": "example.kw",
+          "artifactId": "lib-a",
+          "version": "1.0",
+          "type": "jar",
+          "scope": "compile",
+          "classifier": "",
+          "optional": "false"
+        }
+        ]
+    },
+    {
+      "groupId": "example.kw",
+      "artifactId": "test-d",
+      "version": "3.0",
+      "type": "jar",
+      "scope": "test",
+      "classifier": "",
+      "optional": "false"
+    },
+    {
+      "groupId": "example.kw",
+      "artifactId": "native-g",
+      "version": "4.0",
+      "type": "jar",
+      "scope": "compile",
+      "classifier": "linux",
+      "optional": "false"
+    },
+    {
+      "groupId": "example.kw",
+      "artifactId": "opt-h",
+      "version": "5.0",
+      "type": "jar",
+      "scope": "compile",
+      "classifier": "",
+      "optional": "true"
+    },
+    {
+      "groupId": "example.kw",
+      "artifactId": "run-i",
+      "version": "6.0",
+      "type": "jar",
+      "scope": "runtime",
+      "classifier": "",
+      "optional": "false"
+    },
+    {
+      "groupId": "example.kw",
+      "artifactId": "range-l",
+      "version": "1.5",
+      "type": "jar",
+      "scope": "compile",
+      "classifier": "",
+      "optional": "false"
+    }
+    ]
+}

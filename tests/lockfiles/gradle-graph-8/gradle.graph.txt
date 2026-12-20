@@ -1,0 +1,120 @@
+------------------------------------------------------------
+Root project 'app'
+------------------------------------------------------------
+
+annotationProcessor - Annotation processors and their dependencies for source set 'main'.
+\--- example.kw:proc-j:7.0
+
+compileClasspath - Compile classpath for source set 'main'.
++--- example.kw:bom:1.0
+|    \--- example.kw:lib-c:2.0 (c)
++--- example.kw:lib-a:1.0
+|    \--- example.kw:lib-b:1.0 -> 1.1
++--- example.kw:lib-c -> 2.0
+|    +--- example.kw:lib-b:1.1
+|    \--- example.kw:lib-a:1.0 (*)
++--- example.kw:old-e:1.0 -> example.kw:new-e:3.0
++--- example.kw:native-g:4.0
++--- project :lib
+|    \--- example.kw:opt-h:5.0
++--- example.kw:range-l:{strictly [1.0,2.0); prefer 1.0} -> 1.0
++--- example.kw:snap-k:1.0-SNAPSHOT
+\--- example.kw:lib-b:1.1 (c)
+
+compileOnly - Compile-only dependencies for the 'main' feature. (n)
+No dependencies
+
+default - Configuration for default artifacts. (n)
+No dependencies
+
+implementation - Implementation dependencies for the 'main' feature. (n)
++--- example.kw:bom:1.0 (n)
++--- example.kw:lib-a:1.0 (n)
++--- example.kw:lib-c (n)
++--- example.kw:old-e:1.0 (n)
++--- example.kw:native-g:4.0 (n)
++--- project lib (n)
++--- example.kw:range-l:[1.0,2.0) (n)
+\--- example.kw:snap-k:1.0-SNAPSHOT (n)
+
+mainSourceElements - List of source directories contained in the Main SourceSet. (n)
+No dependencies
+
+runtimeClasspath - Runtime classpath of source set 'main'.
++--- example.kw:bom:1.0
+|    \--- example.kw:lib-c:2.0 (c)
++--- example.kw:lib-a:1.0
+|    \--- example.kw:lib-b:1.0 -> 1.1
++--- example.kw:lib-c -> 2.0
+|    +--- example.kw:lib-b:1.1
+|    \--- example.kw:lib-a:1.0 (*)
++--- example.kw:old-e:1.0 -> example.kw:new-e:3.0
++--- example.kw:native-g:4.0
++--- project :lib
+|    \--- example.kw:opt-h:5.0
++--- example.kw:range-l:{strictly [1.0,2.0); prefer 1.0} -> 1.0
++--- example.kw:snap-k:1.0-SNAPSHOT
++--- example.kw:run-i:6.0
+\--- example.kw:lib-b:1.1 (c)
+
+runtimeElements - Runtime elements for the 'main' feature. (n)
+No dependencies
+
+runtimeOnly - Runtime-only dependencies for the 'main' feature. (n)
+\--- example.kw:run-i:6.0 (n)
+
+testAnnotationProcessor - Annotation processors and their dependencies for source set 'test'.
+No dependencies
+
+testCompileClasspath - Compile classpath for source set 'test'.
++--- example.kw:bom:1.0
+|    \--- example.kw:lib-c:2.0 (c)
++--- example.kw:lib-a:1.0
+|    \--- example.kw:lib-b:1.0 -> 1.1
++--- example.kw:lib-c -> 2.0
+|    +--- example.kw:lib-b:1.1
+|    \--- example.kw:lib-a:1.0 (*)
++--- example.kw:old-e:1.0 -> example.kw:new-e:3.0
++--- example.kw:native-g:4.0
++--- project :lib
+|    \--- example.kw:opt-h:5.0
++--- example.kw:range-l:{strictly [1.0,2.0); prefer 1.0} -> 1.0
++--- example.kw:snap-k:1.0-SNAPSHOT
++--- example.kw:test-d:3.0
+|    \--- example.kw:lib-b:1.0 -> 1.1
+\--- example.kw:lib-b:1.1 (c)
+
+testCompileOnly - Compile only dependencies for source set 'test'. (n)
+No dependencies
+
+testImplementation - Implementation only dependencies for source set 'test'. (n)
+\--- example.kw:test-d:3.0 (n)
+
+testRuntimeClasspath - Runtime classpath of source set 'test'.
++--- example.kw:bom:1.0
+|    \--- example.kw:lib-c:2.0 (c)
++--- example.kw:lib-a:1.0
+|    \--- example.kw:lib-b:1.0 -> 1.1
++--- example.kw:lib-c -> 2.0
+|    +--- example.kw:lib-b:1.1
+|    \--- example.kw:lib-a:1.0 (*)
++--- example.kw:old-e:1.0 -> example.kw:new-e:3.0
++--- example.kw:native-g:4.0
++--- project :lib
+|    \--- example.kw:opt-h:5.0
++--- example.kw:range-l:{strictly [1.0,2.0); prefer 1.0} -> 1.0
++--- example.kw:snap-k:1.0-SNAPSHOT
++--- example.kw:run-i:6.0
++--- example.kw:test-d:3.0
+|    \--- example.kw:lib-b:1.0 -> 1.1
+\--- example.kw:lib-b:1.1 (c)
+
+testRuntimeOnly - Runtime only dependencies for source set 'test'. (n)
+No dependencies
+
+(c) - A dependency constraint, not a dependency. The dependency affected by the constraint occurs elsewhere in the tree.
+(*) - Indicates repeated occurrences of a transitive dependency subtree. Gradle expands transitive dependency subtrees only once per project; repeat occurrences only display the root of the subtree, followed by this annotation.
+
+(n) - A dependency or dependency configuration that cannot be resolved.
+
+A web-based, searchable dependency report is available by adding the --scan option.
