@@ -1,0 +1,14 @@
+lock-version = "1.0"
+created-by = "kw"
+
+[[packages]]
+name = "kw-dev-c"
+version = "3.1.0"
+
+[[packages]]
+name = "kw-prod-a"
+version = "1.2.3"
+
+[[packages]]
+name = "kw-trans-b"
+version = "2.0.0"

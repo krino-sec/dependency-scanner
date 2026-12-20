@@ -1,0 +1,26 @@
+[
+  {
+    "package": {
+      "key": "kw-prod-a",
+      "package_name": "kw-prod-a",
+      "installed_version": "1.2.3"
+    },
+    "dependencies": []
+  },
+  {
+    "package": {
+      "key": "kw-trans-b",
+      "package_name": "kw-trans-b",
+      "installed_version": "2.0.0"
+    },
+    "dependencies": []
+  },
+  {
+    "package": {
+      "key": "kw-dev-c",
+      "package_name": "kw-dev-c",
+      "installed_version": "3.1.0"
+    },
+    "dependencies": []
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "lockfileVersion": 1,
+  "workspaces": {
+    "": {
+      "name": "kw-app",
+      "dependencies": { "kw-prod-a": "^1.2.3", },
+      "devDependencies": { "kw-dev-c": "^3.1.0", },
+    },
+  },
+  "packages": {
+    "@kw-scope/trans-b": ["@kw-scope/trans-b@2.0.0", "", {}, "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],
+
+    "kw-dev-c": ["kw-dev-c@3.1.0", "", {}, "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],
+
+    "kw-prod-a": ["kw-prod-a@1.2.3", "", { "dependencies": { "@kw-scope/trans-b": "^2.0.0" } }, "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="],
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "groupId": "example.kw",
+  "artifactId": "app",
+  "version": "0.1.0",
+  "type": "jar",
+  "scope": "",
+  "classifier": "",
+  "optional": "false",
+  "children": [
+    {
+      "groupId": "example.kw",
+      "artifactId": "prod-a",
+      "version": "1.2.3",
+      "type": "jar",
+      "scope": "compile",
+      "classifier": "",
+      "optional": "false",
+      "children": [
+        {
+          "groupId": "example.kw",
+          "artifactId": "trans-b",
+          "version": "2.0.0",
+          "type": "jar",
+          "scope": "compile",
+          "classifier": "",
+          "optional": "false"
+        }
+      ]
+    },
+    {
+      "groupId": "example.kw",
+      "artifactId": "dev-c",
+      "version": "3.1.0",
+      "type": "jar",
+      "scope": "test",
+      "classifier": "",
+      "optional": "false"
+    }
+  ]
+}

@@ -1,0 +1,282 @@
+{
+  "bun": {
+    "file": "bun.lock",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "bundler": {
+    "file": "Gemfile.lock",
+    "purls": [
+      "pkg:gem/kw-dev-c@3.1.0",
+      "pkg:gem/kw-prod-a@1.2.3",
+      "pkg:gem/kw-trans-b@2.0.0"
+    ]
+  },
+  "bundler-gems-locked": {
+    "file": "gems.locked",
+    "purls": [
+      "pkg:gem/kw-dev-c@3.1.0",
+      "pkg:gem/kw-prod-a@1.2.3",
+      "pkg:gem/kw-trans-b@2.0.0"
+    ]
+  },
+  "cargo": {
+    "file": "Cargo.lock",
+    "purls": [
+      "pkg:cargo/kw-app@0.1.0",
+      "pkg:cargo/kw-dev-c@3.1.0",
+      "pkg:cargo/kw-prod-a@1.2.3",
+      "pkg:cargo/kw-trans-b@2.0.0"
+    ]
+  },
+  "cocoapods": {
+    "file": "Podfile.lock",
+    "purls": [
+      "pkg:cocoapods/KwProdA@1.2.3",
+      "pkg:cocoapods/KwTransB@2.0.0"
+    ]
+  },
+  "composer": {
+    "file": "composer.lock",
+    "purls": [
+      "pkg:composer/kw/dev-c@3.1.0",
+      "pkg:composer/kw/prod-a@1.2.3",
+      "pkg:composer/kw/trans-b@2.0.0"
+    ]
+  },
+  "conan-v2": {
+    "file": "conan.lock",
+    "purls": [
+      "pkg:conan/kw-dev-c@3.1.0",
+      "pkg:conan/kw-prod-a@1.2.3",
+      "pkg:conan/kw-trans-b@2.0.0"
+    ]
+  },
+  "empty-valid-npm": {
+    "file": "package-lock.json",
+    "purls": []
+  },
+  "go": {
+    "file": "go.mod",
+    "purls": [
+      "pkg:golang/example.invalid/fork/prod-a@v1.2.4",
+      "pkg:golang/example.invalid/kw/Mixed/v2@v2.0.1",
+      "pkg:golang/example.invalid/kw/trans-b@v0.0.0-20250101000000-aaaaaaaaaaaa"
+    ]
+  },
+  "gradle-buildscript": {
+    "file": "buildscript-gradle.lockfile",
+    "purls": [
+      "pkg:maven/example.kw/prod-a@1.2.3"
+    ]
+  },
+  "gradle-graph": {
+    "file": "gradle.graph.txt",
+    "purls": [
+      "pkg:maven/example.kw/dev-c@3.1.0",
+      "pkg:maven/example.kw/prod-a@1.2.3",
+      "pkg:maven/example.kw/trans-b@2.0.0"
+    ]
+  },
+  "gradle-lockfile": {
+    "file": "gradle.lockfile",
+    "purls": [
+      "pkg:maven/example.kw/dev-c@3.1.0",
+      "pkg:maven/example.kw/prod-a@1.2.3",
+      "pkg:maven/example.kw/trans-b@2.0.0"
+    ]
+  },
+  "gradle-nebula": {
+    "file": "dependencies.lock",
+    "purls": [
+      "pkg:maven/example.kw/dev-c@3.1.0",
+      "pkg:maven/example.kw/prod-a@1.2.3",
+      "pkg:maven/example.kw/trans-b@2.0.0"
+    ]
+  },
+  "maven-graph": {
+    "file": "maven.graph.json",
+    "purls": [
+      "pkg:maven/example.kw/dev-c@3.1.0",
+      "pkg:maven/example.kw/prod-a@1.2.3",
+      "pkg:maven/example.kw/trans-b@2.0.0"
+    ]
+  },
+  "npm-shrinkwrap": {
+    "file": "npm-shrinkwrap.json",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "npm-v1": {
+    "file": "package-lock.json",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "npm-v2": {
+    "file": "package-lock.json",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "npm-v3": {
+    "file": "package-lock.json",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "npm-v3-alias-nested-optional": {
+    "file": "package-lock.json",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@2.9.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-opt@0.0.4",
+      "pkg:npm/kw-prod-a@1.2.3",
+      "pkg:npm/kw-real@5.0.0"
+    ]
+  },
+  "nuget": {
+    "file": "packages.lock.json",
+    "purls": [
+      "pkg:nuget/Kw.ProdA@1.2.3",
+      "pkg:nuget/Kw.TransB@2.0.0"
+    ]
+  },
+  "pdm": {
+    "file": "pdm.lock",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "pip-compile": {
+    "file": "requirements.txt",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "pipdeptree": {
+    "file": "pipdeptree.json",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "pipenv": {
+    "file": "Pipfile.lock",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "pnpm-v6": {
+    "file": "pnpm-lock.yaml",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "pnpm-v9": {
+    "file": "pnpm-lock.yaml",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "poetry-v1": {
+    "file": "poetry.lock",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "poetry-v2": {
+    "file": "poetry.lock",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "pub": {
+    "file": "pubspec.lock",
+    "purls": [
+      "pkg:pub/kw_dev_c@3.1.0",
+      "pkg:pub/kw_prod_a@1.2.3",
+      "pkg:pub/kw_trans_b@2.0.0"
+    ]
+  },
+  "pylock": {
+    "file": "pylock.toml",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "requirements-dev-name": {
+    "file": "requirements-dev.txt",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "requirements-unpinned": {
+    "file": "requirements.txt",
+    "purls": [
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "swift": {
+    "file": "Package.resolved",
+    "purls": [
+      "pkg:swift/example.invalid/kw/kw-prod-a@1.2.3"
+    ]
+  },
+  "uv": {
+    "file": "uv.lock",
+    "purls": [
+      "pkg:pypi/kw-dev-c@3.1.0",
+      "pkg:pypi/kw-prod-a@1.2.3",
+      "pkg:pypi/kw-trans-b@2.0.0"
+    ]
+  },
+  "yarn-berry": {
+    "file": "yarn.lock",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  },
+  "yarn-v1": {
+    "file": "yarn.lock",
+    "purls": [
+      "pkg:npm/%40kw-scope/trans-b@2.0.0",
+      "pkg:npm/kw-dev-c@3.1.0",
+      "pkg:npm/kw-prod-a@1.2.3"
+    ]
+  }
+}

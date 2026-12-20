@@ -1,0 +1,20 @@
+{
+  "compileClasspath": {
+    "example.kw:prod-a": {
+      "locked": "1.2.3"
+    }
+  },
+  "runtimeClasspath": {
+    "example.kw:trans-b": {
+      "locked": "2.0.0",
+      "transitive": [
+        "example.kw:prod-a"
+      ]
+    }
+  },
+  "testCompileClasspath": {
+    "example.kw:dev-c": {
+      "locked": "3.1.0"
+    }
+  }
+}

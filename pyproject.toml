@@ -1,0 +1,39 @@
+[project]
+name = "krino-dependency-scanner"
+version = "0.0.0"
+description = "Write a CycloneDX SBOM for each lockfile in a repository"
+requires-python = ">=3.14"
+license = "Apache-2.0"
+dependencies = []
+
+[project.scripts]
+krino-dependency-scanner = "krino_dependency_scanner.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["prek", "pyright", "pytest", "ruff"]
+
+[tool.uv]
+# Only resolve releases at least two weeks old, so a compromised release has time to be caught.
+exclude-newer = "14 days"
+
+[tool.pyright]
+include = ["src", "tests"]
+pythonVersion = "3.14"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF", "PT", "N"]

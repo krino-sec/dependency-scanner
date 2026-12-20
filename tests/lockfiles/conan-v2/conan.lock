@@ -1,0 +1,11 @@
+{
+  "version": "0.5",
+  "requires": [
+    "kw-trans-b/2.0.0#aaaa%1700000000.0",
+    "kw-prod-a/1.2.3#aaaa%1700000000.0"
+  ],
+  "build_requires": [
+    "kw-dev-c/3.1.0#aaaa%1700000000.0"
+  ],
+  "python_requires": []
+}

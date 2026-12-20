@@ -1,0 +1,20 @@
+PODS:
+  - KwProdA (1.2.3):
+    - KwTransB (~> 2.0)
+  - KwTransB (2.0.0)
+
+DEPENDENCIES:
+  - KwProdA (~> 1.2)
+
+SPEC REPOS:
+  trunk:
+    - KwProdA
+    - KwTransB
+
+SPEC CHECKSUMS:
+  KwProdA: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  KwTransB: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+PODFILE CHECKSUM: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+
+COCOAPODS: 1.15.2

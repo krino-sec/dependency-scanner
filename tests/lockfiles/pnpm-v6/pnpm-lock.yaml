@@ -1,0 +1,27 @@
+lockfileVersion: '6.0'
+
+dependencies:
+  kw-prod-a:
+    specifier: ^1.2.3
+    version: 1.2.3
+
+devDependencies:
+  kw-dev-c:
+    specifier: ^3.1.0
+    version: 3.1.0
+
+packages:
+
+  /@kw-scope/trans-b@2.0.0:
+    resolution: {integrity: sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==}
+    dev: false
+
+  /kw-dev-c@3.1.0:
+    resolution: {integrity: sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==}
+    dev: true
+
+  /kw-prod-a@1.2.3:
+    resolution: {integrity: sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==}
+    dependencies:
+      '@kw-scope/trans-b': 2.0.0
+    dev: false

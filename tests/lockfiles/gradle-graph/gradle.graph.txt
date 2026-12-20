@@ -1,0 +1,6 @@
+runtimeClasspath - Runtime classpath.
+\--- example.kw:prod-a:1.2.3
+     \--- example.kw:trans-b:2.0.0
+
+testCompileClasspath
+\--- example.kw:dev-c:3.1.0

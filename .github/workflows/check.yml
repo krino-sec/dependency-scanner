@@ -1,0 +1,58 @@
+name: Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - run: uv sync --frozen
+      - run: uv run prek run --all-files --show-diff-on-failure
+      - run: docker build --tag scanner .
+      # The tests run the same OSV-SCALIBR that the image holds.
+      - run: |
+          container=$(docker create scanner)
+          docker cp "$container:/usr/local/bin/scalibr" "$RUNNER_TEMP/scalibr"
+      - run: uv run pytest
+        env:
+          KRINO_SCALIBR: ${{ runner.temp }}/scalibr
+          KRINO_REQUIRE_SCALIBR: "1"
+      - name: Run the image with no network
+        run: >-
+          docker run --rm --network none --volume "$PWD/tests/lockfiles/npm-v3:/repository"
+          --workdir /repository scanner krino-dependency-scanner --output /tmp/sboms
+
+  commits:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: false
+      - run: uv sync --frozen
+      # Each commit lands on main as written.
+      - run: |
+          for commit in $(git rev-list "$BASE..$HEAD"); do
+            git log -1 --format=%B "$commit" > "$RUNNER_TEMP/message"
+            uv run prek run conventional-pre-commit --hook-stage commit-msg \
+              --commit-msg-filename "$RUNNER_TEMP/message"
+          done
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}

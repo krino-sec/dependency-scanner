@@ -1,0 +1,14 @@
+{
+  "pins": [
+    {
+      "identity": "kw-prod-a",
+      "kind": "remoteSourceControl",
+      "location": "https://example.invalid/kw/kw-prod-a.git",
+      "state": {
+        "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "version": "1.2.3"
+      }
+    }
+  ],
+  "version": 2
+}

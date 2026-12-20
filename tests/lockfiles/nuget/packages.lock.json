@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "dependencies": {
+    "net8.0": {
+      "Kw.ProdA": {
+        "type": "Direct",
+        "requested": "[1.2.3, )",
+        "resolved": "1.2.3",
+        "contentHash": "AA==",
+        "dependencies": {
+          "Kw.TransB": "2.0.0"
+        }
+      },
+      "Kw.TransB": {
+        "type": "Transitive",
+        "resolved": "2.0.0",
+        "contentHash": "AA=="
+      }
+    }
+  }
+}

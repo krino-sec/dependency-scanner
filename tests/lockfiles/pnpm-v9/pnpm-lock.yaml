@@ -1,0 +1,38 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      kw-prod-a:
+        specifier: ^1.2.3
+        version: 1.2.3(@kw-scope/trans-b@2.0.0)
+    devDependencies:
+      kw-dev-c:
+        specifier: ^3.1.0
+        version: 3.1.0
+
+packages:
+
+  '@kw-scope/trans-b@2.0.0':
+    resolution: {integrity: sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==}
+
+  kw-dev-c@3.1.0:
+    resolution: {integrity: sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==}
+
+  kw-prod-a@1.2.3:
+    resolution: {integrity: sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==}
+
+snapshots:
+
+  '@kw-scope/trans-b@2.0.0': {}
+
+  kw-dev-c@3.1.0: {}
+
+  kw-prod-a@1.2.3(@kw-scope/trans-b@2.0.0):
+    dependencies:
+      '@kw-scope/trans-b': 2.0.0

@@ -1,0 +1,2 @@
+kw-prod-a>=1.2
+kw-trans-b==2.0.0

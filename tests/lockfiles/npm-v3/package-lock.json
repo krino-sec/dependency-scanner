@@ -1,0 +1,37 @@
+{
+  "name": "kw-app",
+  "version": "0.1.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "kw-app",
+      "version": "0.1.0",
+      "dependencies": {
+        "kw-prod-a": "^1.2.3"
+      },
+      "devDependencies": {
+        "kw-dev-c": "^3.1.0"
+      }
+    },
+    "node_modules/kw-prod-a": {
+      "version": "1.2.3",
+      "resolved": "https://registry.npmjs.org/kw-prod-a/-/kw-prod-a-1.2.3.tgz",
+      "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+      "dependencies": {
+        "@kw-scope/trans-b": "^2.0.0"
+      }
+    },
+    "node_modules/@kw-scope/trans-b": {
+      "version": "2.0.0",
+      "resolved": "https://registry.npmjs.org/@kw-scope/trans-b/-/trans-b-2.0.0.tgz",
+      "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    },
+    "node_modules/kw-dev-c": {
+      "version": "3.1.0",
+      "dev": true,
+      "resolved": "https://registry.npmjs.org/kw-dev-c/-/kw-dev-c-3.1.0.tgz",
+      "integrity": "sha512-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+    }
+  }
+}

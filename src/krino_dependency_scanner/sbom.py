@@ -1,0 +1,87 @@
+"""Write CycloneDX SBOMs to the contract Krino reads."""
+
+import hashlib
+import json
+import re
+import uuid
+from collections import Counter
+from collections.abc import Iterable
+from pathlib import Path
+from typing import Any
+
+from krino_dependency_scanner.model import Lockfile, Package
+
+LOCKFILE_PROPERTY = "krino:lockfile:path"
+EMPTY = "krino-sbom-none.cdx.json"
+"""The SBOM of a repository with no lockfiles, so Krino can tell that from a scan that failed."""
+_NAMESPACE = uuid.UUID("5b0b64ee-8e0e-5c0c-9f3e-6d1d8f2c7a10")
+_LONGEST = 150
+
+
+def _component(package: Package) -> dict[str, Any]:
+    component = {
+        "type": "library",
+        "bom-ref": package.purl,
+        "name": package.name,
+        "version": package.version,
+        "purl": package.purl,
+    }
+    if package.type == "maven" and ":" in package.name:
+        component["group"], component["name"] = package.name.split(":", 1)
+    return component
+
+
+def document(lockfile: Lockfile | None) -> dict[str, Any]:
+    """The SBOM for a lockfile, or for a repository without one. The same packages always give the
+    same document."""
+    components = [_component(p) for p in sorted(lockfile.packages)] if lockfile else []
+    metadata: dict[str, Any] = {
+        "tools": {
+            "components": [
+                {"type": "application", "group": "krino-sec", "name": "dependency-scanner"}
+            ]
+        }
+    }
+    if lockfile:
+        metadata["properties"] = [{"name": LOCKFILE_PROPERTY, "value": lockfile.path}]
+    body = {"metadata": metadata, "components": components}
+    serial = uuid.uuid5(_NAMESPACE, json.dumps(body, sort_keys=True))
+    return {
+        "$schema": "http://cyclonedx.org/schema/bom-1.5.schema.json",
+        "bomFormat": "CycloneDX",
+        "specVersion": "1.5",
+        "serialNumber": f"urn:uuid:{serial}",
+        "version": 1,
+        **body,
+    }
+
+
+def file_names(paths: Iterable[str]) -> dict[str, str]:
+    """An SBOM file name for each lockfile path, with a hash only where the plain name is unclear or
+    taken."""
+    paths = list(paths)
+    plain = {path: re.sub(r"[^A-Za-z0-9._-]+", "-", path).strip("-") for path in paths}
+    # Some file systems ignore case, and `none` is the empty SBOM's.
+    taken = Counter(name.lower() for name in plain.values())
+    names = {}
+    for path, name in plain.items():
+        if taken[name.lower()] > 1 or len(name) > _LONGEST or name.lower() in ("", "none"):
+            digest = hashlib.sha256(path.encode("utf-8", "surrogateescape")).hexdigest()[:12]
+            name = f"{name[-_LONGEST:]}-{digest}"
+        names[path] = f"krino-sbom-{name}.cdx.json"
+    return names
+
+
+def write(directory: Path, lockfiles: list[Lockfile]) -> list[Path]:
+    """Write an SBOM for each lockfile, in place of any an earlier run left in `directory`."""
+    directory.mkdir(parents=True, exist_ok=True)
+    for old in directory.glob("krino-sbom-*.cdx.json"):
+        old.unlink()
+    names = file_names(lockfile.path for lockfile in lockfiles)
+    documents = {names[lockfile.path]: document(lockfile) for lockfile in lockfiles}
+    written = []
+    for name, content in (documents or {EMPTY: document(None)}).items():
+        path = directory / name
+        path.write_text(json.dumps(content, indent=2) + "\n")
+        written.append(path)
+    return written
