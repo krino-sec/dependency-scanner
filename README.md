@@ -48,15 +48,18 @@ file gets a warning.
 ```sh
 uv sync
 uv run prek install
-docker build --tag krino-dependency-scanner .
 ```
 
-The scan tests need the image's OSV-SCALIBR, and are skipped without it.
+Run the tests in the image's own Python, with its OSV-SCALIBR.
 
 ```sh
-docker cp "$(docker create krino-dependency-scanner)":/usr/local/bin/scalibr .venv/bin/scalibr
-uv run pytest
+docker build --target test --tag scanner-test . && docker run --rm --network none scanner-test
 ```
+
+`uv run pytest` is quicker, but skips the scan tests unless `scalibr` is on the path.
+
+The first `FROM` in the `Dockerfile` sets the Python version. To upgrade, change it there and run
+the tests, or merge Dependabot's pull request once its checks pass.
 
 ## Licence
 

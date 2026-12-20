@@ -20,15 +20,10 @@ jobs:
           enable-cache: false
       - run: uv sync --frozen
       - run: uv run prek run --all-files --show-diff-on-failure
+      # The tests run in the image's own Python, so an update to it is tested before it is merged.
+      - run: docker build --target test --tag scanner-test .
+      - run: docker run --rm --network none scanner-test
       - run: docker build --tag scanner .
-      # The tests run the same OSV-SCALIBR that the image holds.
-      - run: |
-          container=$(docker create scanner)
-          docker cp "$container:/usr/local/bin/scalibr" "$RUNNER_TEMP/scalibr"
-      - run: uv run pytest
-        env:
-          KRINO_SCALIBR: ${{ runner.temp }}/scalibr
-          KRINO_REQUIRE_SCALIBR: "1"
       - name: Run the image with no network
         run: >-
           docker run --rm --network none --volume "$PWD/tests/lockfiles/npm-v3:/repository"
