@@ -6,6 +6,12 @@ import { appendFileSync, writeFileSync } from "node:fs";
 import semanticRelease from "semantic-release";
 
 const preset = "conventionalcommits";
+
+// Until the scanner is stable, releases stay on 0.x. semantic-release would start at 1.0.0, and go
+// there at the first breaking change, so the first is renamed and a breaking change is a minor
+// release. To release 1.0.0, remove FIRST, releaseRules and the check below.
+const FIRST = "0.1.0";
+const releaseRules = [{ breaking: true, release: "minor" }];
 // The notes' links would otherwise point into the local clone.
 const url = "https://github.com/krino-sec/dependency-scanner";
 const presetConfig = {
@@ -23,11 +29,18 @@ async function next() {
     repositoryUrl: `file://${process.cwd()}`,
     dryRun: true,
     plugins: [
-      ["@semantic-release/commit-analyzer", { preset }],
+      ["@semantic-release/commit-analyzer", { preset, releaseRules }],
       ["@semantic-release/release-notes-generator", { preset, presetConfig }],
     ],
   });
-  return result ? result.nextRelease : null;
+  if (!result) return null;
+  let { version, notes } = result.nextRelease;
+  if (!result.lastRelease.version) {
+    notes = notes.replace(version, FIRST);
+    version = FIRST;
+  }
+  if (!version.startsWith("0.")) throw new Error(`${version} isn't a 0.x release`);
+  return { version, notes };
 }
 
 const release = await next();

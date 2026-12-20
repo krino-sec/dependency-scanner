@@ -64,7 +64,10 @@ the tests, or merge Dependabot's pull request once its checks pass.
 ## Releases
 
 Every merge to `main` is released from its Conventional Commits. `fix` and `perf` give a patch
-release, `feat` a minor one, and a breaking change a major one. Other types release nothing.
+release, and `feat` a minor one. Other types release nothing.
+
+Releases stay on 0.x until the scanner is stable. Until then a breaking change is a minor release
+too, so read the notes before upgrading.
 
 Each release is an image for amd64 and arm64 at `ghcr.io/krino-sec/dependency-scanner`, with signed
 provenance. Pin it by the digest in the release's notes, and check where it was built.
