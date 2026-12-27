@@ -10,7 +10,7 @@ dependencies = []
 krino-dependency-scanner = "krino_dependency_scanner.cli:main"
 
 [build-system]
-requires = ["uv_build==0.13.13"]
+requires = ["uv_build==0.13.15"]
 build-backend = "uv_build"
 
 [dependency-groups]
