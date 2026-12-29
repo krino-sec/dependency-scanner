@@ -8,6 +8,7 @@ from pathlib import Path, PurePosixPath
 
 from krino_dependency_scanner import log, sbom, scalibr
 from krino_dependency_scanner.find import MANIFESTS, Found, find
+from krino_dependency_scanner.javascript import rename_yarn_tags
 from krino_dependency_scanner.manifests import Manifests
 from krino_dependency_scanner.model import Lockfile, ScanError
 from krino_dependency_scanner.readers import relate
@@ -50,6 +51,10 @@ def _read(root: Path, found: Found) -> tuple[list[Lockfile], list[ScanError]]:
             problems.append(ScanError(f"could not be read: {error}", path))
             good.pop(path, None)
     read, failed = scalibr.read(root, good)
+    for lockfile in read:
+        if PurePosixPath(lockfile.path).name == "yarn.lock":
+            text = (root / lockfile.path).read_text("utf-8-sig", errors="replace")
+            rename_yarn_tags(text, lockfile.packages)
     return sorted([*lockfiles, *read], key=lambda f: f.path), [*problems, *failed]
 
 

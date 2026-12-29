@@ -200,3 +200,32 @@ def test_a_manifest_that_cannot_be_read_only_loses_the_relations(
     assert not any("properties" in c for c in sbom["components"])
     if manifest != "[]":
         assert "yarn.lock: could not tell" in capsys.readouterr().out
+
+
+def test_a_yarn_package_asked_for_by_a_tag_keeps_its_name(tmp_path: Path) -> None:
+    """OSV-SCALIBR takes the tag in `kw-a@npm:latest` for the name of another package, which hides
+    every vulnerability of the real one."""
+    root, output = tmp_path / "repository", tmp_path / "sboms"
+    root.mkdir()
+    entries = {
+        '"kw-a@npm:latest"': ("kw-a", "1.0.0"),
+        '"@kw-scope/b@npm:next, @kw-scope/b@npm:^2.0.0"': ("@kw-scope/b", "2.0.0"),
+        '"kw-alias@npm:kw-real@^3.0.0"': ("kw-real", "3.0.0"),
+        '"latest@npm:^1.0.0"': ("latest", "1.0.0"),
+        '"kw-c@npm:beta"': ("kw-c", "4.0.0-beta.1"),
+    }
+    (root / "yarn.lock").write_text(
+        "__metadata:\n  version: 8\n"
+        + "".join(
+            f'\n{key}:\n  version: {version}\n  resolution: "{name}@npm:{version}"\n'
+            for key, (name, version) in entries.items()
+        )
+    )
+    assert scan(root, output) == 0
+    assert _purls(_sboms(output)["yarn.lock"]) == [
+        "pkg:npm/%40kw-scope/b@2.0.0",
+        "pkg:npm/kw-a@1.0.0",
+        "pkg:npm/kw-c@4.0.0-beta.1",
+        "pkg:npm/kw-real@3.0.0",
+        "pkg:npm/latest@1.0.0",
+    ]
