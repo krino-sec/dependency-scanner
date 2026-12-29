@@ -12,7 +12,7 @@ from typing import Any
 
 from krino_dependency_scanner.model import Package
 
-_BRANCH = re.compile(r"^[| ]*(?:\+---|\\---) (?P<node>.+)$")
+BRANCH = re.compile(r"^[| ]*(?:\+---|\\---) (?P<node>.+)$")
 _NOTE = re.compile(r" \((?:\*|c|n)\)$")
 _EMPTY = "No dependencies"
 
@@ -95,7 +95,7 @@ def nebula(text: str) -> set[Package]:
     return packages
 
 
-def _gradle_node(node: str) -> Package | None:
+def gradle_node(node: str) -> Package | None:
     if node.endswith(" FAILED"):
         raise ValueError(f"Gradle could not resolve {node.removesuffix(' FAILED')}")
     if node.endswith(" (n)"):  # Declared by a configuration that Gradle doesn't resolve.
@@ -119,13 +119,13 @@ def gradle(text: str) -> set[Package]:
     recognised = False
     previous = ""
     for line in [*text.splitlines(), ""]:
-        branch = _BRANCH.match(line)
-        if not branch and _BRANCH.match(previous) and not previous.lstrip(" ").startswith("\\"):
+        branch = BRANCH.match(line)
+        if not branch and BRANCH.match(previous) and not previous.lstrip(" ").startswith("\\"):
             raise ValueError("a dependency tree is cut short")
         previous = line
         if branch:
             recognised = True
-            package = _gradle_node(branch["node"].rstrip())
+            package = gradle_node(branch["node"].rstrip())
             if package:
                 packages.add(package)
         elif line.strip() == _EMPTY:

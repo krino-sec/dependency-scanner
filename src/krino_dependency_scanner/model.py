@@ -1,7 +1,12 @@
 """What the readers give and the SBOM writer takes."""
 
 from dataclasses import dataclass, field
+from typing import Literal
 from urllib.parse import quote
+
+type Scope = Literal["production", "development"]
+PRODUCTION: Scope = "production"
+DEVELOPMENT: Scope = "development"
 
 
 class ScanError(Exception):
@@ -44,3 +49,13 @@ class Lockfile:
     packages: set[Package] = field(default_factory=set)
     unpinned: set[str] = field(default_factory=set)
     """Requirements that name no exact version, which the SBOM leaves out."""
+    direct: set[Package] = field(default_factory=set)
+    """What the project asks for itself. Empty when that isn't known."""
+    transitive: set[Package] = field(default_factory=set)
+    """What only other packages bring in. A package in neither isn't known to be either."""
+    edges: dict[Package, set[Package]] = field(default_factory=dict)
+    """What each package brings in, as far as the lockfile says."""
+    scopes: dict[Package, Scope] = field(default_factory=dict)
+    """Whether each package is used in production or only in development, where that is known."""
+    licences: dict[Package, tuple[str, ...]] = field(default_factory=dict)
+    """The licences the lockfile gives each package, as it writes them."""

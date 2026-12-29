@@ -174,3 +174,29 @@ def test_a_file_name_like_an_option_is_read_as_a_path(tmp_path: Path) -> None:
     shutil.copytree(LOCKFILES / "npm-v3", root / "-root=x")
     assert scan(root, output) == 0
     assert set(_sboms(output)) == {"-root=x/package-lock.json"}
+
+
+def test_a_scan_says_how_packages_relate(tmp_path: Path) -> None:
+    assert scan(LOCKFILES / "npm-v3", tmp_path) == 0
+    sbom = _sboms(tmp_path)["package-lock.json"]
+    assert {c["name"]: [p["value"] for p in c["properties"]] for c in sbom["components"]} == {
+        "@kw-scope/trans-b": ["transitive", "production"],
+        "kw-dev-c": ["direct", "development"],
+        "kw-prod-a": ["direct", "production"],
+    }
+    assert sbom["metadata"]["component"]["name"] == "package-lock.json"
+
+
+@pytest.mark.parametrize("manifest", ["{", "[]", '{"dependencies": 1}', '{"workspaces": 1}'])
+def test_a_manifest_that_cannot_be_read_only_loses_the_relations(
+    manifest: str, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root, output = tmp_path / "repository", tmp_path / "sboms"
+    shutil.copytree(LOCKFILES / "yarn-v1", root)
+    (root / "package.json").write_text(manifest)
+    assert scan(root, output) == 0
+    sbom = _sboms(output)["yarn.lock"]
+    assert _purls(sbom) == EXPECTED["yarn-v1"]["purls"]
+    assert not any("properties" in c for c in sbom["components"])
+    if manifest != "[]":
+        assert "yarn.lock: could not tell" in capsys.readouterr().out
