@@ -211,6 +211,31 @@ def yarn(text: str, _: frozenset[Package], manifests: Manifests) -> Graph:
     return _yarn_v1(text, manifests)
 
 
+def rename_yarn_tags(text: str, packages: set[Package]) -> None:
+    """Give the packages of a later `yarn.lock` their own names where OSV-SCALIBR doesn't.
+
+    It takes the tag in `node-gyp@npm:latest` for another package's name, and lists `latest`. Only
+    its `resolution` says for certain what an entry is."""
+    if "__metadata:" not in text:
+        return
+    named: set[Package] = set()
+    mistaken: set[Package] = set()
+    for entry in re.split(r"\n(?=\S)", text):
+        version = re.search(r'^  version: "?([^"\s]+)"?\s*$', entry, re.MULTILINE)
+        resolution = re.search(r'^  resolution: "(.+)@npm:[^"]*"\s*$', entry, re.MULTILINE)
+        if not version or not resolution:
+            continue
+        package = Package("npm", resolution[1], version[1])
+        named.add(package)
+        # OSV-SCALIBR reads the first of an entry's requirements.
+        wanted = entry.partition(",")[0].partition("\n")[0].rstrip(":").strip('"')
+        tag = wanted.partition("@npm:")[2]
+        if tag and Package("npm", tag, version[1]) in packages and package not in packages:
+            mistaken.add(Package("npm", tag, version[1]))
+            packages.add(package)
+    packages -= mistaken - named
+
+
 def _yarn_v1(text: str, manifests: Manifests) -> Graph:
     lock = _Yarn()
     wanted: defaultdict[Hashable, list[tuple[str, str]]] = defaultdict(list)
