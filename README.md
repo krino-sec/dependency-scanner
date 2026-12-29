@@ -34,6 +34,45 @@ Maven writes a file for every module. Gradle's command covers one project, so ru
 subproject too, such as `./gradlew -q :lib:dependencies > lib/gradle.graph.txt`. A module with no
 file gets a warning.
 
+## Direct and development dependencies
+
+Each SBOM says how its packages relate to the project, as far as the lockfile, and for some formats
+the manifest beside it, says.
+
+| Files | Direct or transitive | Production or development | What brings each in |
+| --- | --- | --- | --- |
+| `package-lock.json` and `npm-shrinkwrap.json`, versions 2 and 3 | Yes | Yes | Yes |
+| `package-lock.json`, version 1 | With `package.json` | Yes | Yes |
+| `yarn.lock`, version 1 | With `package.json` | With `package.json` | Yes |
+| `yarn.lock`, later versions | Yes | With `package.json` | Yes |
+| `pnpm-lock.yaml`, `bun.lock`, `uv.lock` | Yes | Yes | Yes |
+| `poetry.lock`, `pdm.lock` | With `pyproject.toml` | Yes, or with `pyproject.toml` | Yes |
+| `Pipfile.lock` | With `Pipfile` | Yes | No |
+| `pipenv.graph.json` | With `Pipfile` | With `Pipfile` | Yes |
+| `pipdeptree.json` | No | No | Yes |
+| `*requirements*.txt` from pip-compile or uv | Yes | No | Yes |
+| `composer.lock` | With `composer.json` | Yes | Yes |
+| `Cargo.lock` | Yes | With `Cargo.toml` | Yes |
+| `gradle.graph.txt` | Yes | By configuration | Yes |
+| `dependencies.lock` | Yes | By configuration | Yes |
+| `gradle.lockfile` | No | By configuration | No |
+| `maven.graph.json` | Yes | Yes | Yes |
+| `go.mod` | Yes | No | No |
+| `pubspec.lock` | Yes | Only direct ones for production | No |
+| `packages.lock.json`, `Gemfile.lock`, `gems.locked`, `Podfile.lock` | Yes | No | Yes |
+| `buildscript-gradle.lockfile`, `pylock.toml`, `conan.lock`, `Package.resolved`, other requirements | No | No | No |
+
+- **What isn't known is left out.** It is never written as direct or as production.
+- **Production wins** for a package used in both. One that production might use, such as a package
+  in a group or Gradle configuration whose name doesn't say, has no scope.
+- **If a package can't be placed for certain, the whole lockfile is left without them,** with a
+  warning. Its packages are still all listed.
+- npm and Composer lockfiles have licences too, which are copied as they are written.
+
+In the SBOM, `metadata.component` is the project and `dependencies` the graph from it. Each
+component's `krino:relation` property is `direct` or `transitive`, and `krino:scope` is `production`
+or `development`.
+
 ## What to expect
 
 - It looks in every directory, except vendored ones such as `node_modules` and `vendor`.

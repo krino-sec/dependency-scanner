@@ -8,7 +8,9 @@ from pathlib import Path, PurePosixPath
 
 from krino_dependency_scanner import log, sbom, scalibr
 from krino_dependency_scanner.find import MANIFESTS, Found, find
+from krino_dependency_scanner.manifests import Manifests
 from krino_dependency_scanner.model import Lockfile, ScanError
+from krino_dependency_scanner.readers import relate
 
 _CONFLICT = re.compile(rb"^<{7} .*^>{7} ", re.MULTILINE | re.DOTALL)
 SHOWN = 10
@@ -51,6 +53,25 @@ def _read(root: Path, found: Found) -> tuple[list[Lockfile], list[ScanError]]:
     return sorted([*lockfiles, *read], key=lambda f: f.path), [*problems, *failed]
 
 
+def _relate(root: Path, lockfiles: list[Lockfile]) -> None:
+    """Work out how each lockfile's packages relate. What can't be is left out of its SBOM, which
+    still lists every package."""
+    for lockfile in lockfiles:
+        try:
+            text = (root / lockfile.path).read_bytes().decode("utf-8-sig")
+            relate(lockfile, text, Manifests(root, lockfile.path))
+        except (ArithmeticError, AttributeError, LookupError, OSError, RecursionError) as error:
+            _unrelated(lockfile, f"{type(error).__name__}")
+        except (TypeError, ValueError) as error:
+            _unrelated(lockfile, str(error))
+
+
+def _unrelated(lockfile: Lockfile, reason: str) -> None:
+    log.warning(
+        f"could not tell direct and development dependencies apart: {reason}", lockfile.path
+    )
+
+
 def _warn(found: Found, lockfiles: list[Lockfile]) -> None:
     for path in found.links:
         log.warning("it is a symbolic link, so it was not read", path)
@@ -78,6 +99,7 @@ def scan(root: Path, output: Path) -> int:
             log.error(problem.message, problem.path)
         log.error("No SBOMs were written, since an incomplete one would make findings look fixed")
         return 1
+    _relate(root, lockfiles)
     written = sbom.write(output, lockfiles)
     for lockfile in lockfiles:
         log.info(f"{lockfile.path}: {len(lockfile.packages)} packages")
